@@ -1,0 +1,93 @@
+<?php
+
+class Pokemon
+{
+
+    public string $nome;
+    public string $tipo;
+    public int $nivel;
+    public int $xp;
+    public int $hpMax;
+    public int $hpAtual;
+    public int $ataque;
+    public int $defesa;
+    public int $velocidade;
+
+
+    function  __construct($nome, $tipo, $hp, $ataque, $defesa, $velocidade)
+    {
+
+        $this->nome = $nome;
+        $this->tipo = $tipo;
+        $this->hpMax = $hp;
+        $this->hpAtual = $hp;
+        $this->ataque = $ataque;
+        $this->defesa = $defesa;
+        $this->velocidade = $velocidade;
+        $this->nivel = 1;
+        $this->xp = 0;
+    }
+    function exibirDados()
+    {
+        echo "--------------------------\n";
+        echo "NOME: {$this->nome} | TIPO: {$this->tipo}\n";
+        echo "NÍVEL: {$this->nivel} | XP: {$this->xp}\n";
+        echo "HP: {$this->hpAtual}/{$this->hpMax}\n";
+        echo "ATK: {$this->ataque} | DEF: {$this->defesa} | SPD: {$this->velocidade}\n";
+        echo "--------------------------\n";
+    }
+    function batalhar()
+    {
+        echo " {$this->nome} entrou em uma batalha selvagem!\n";
+        
+    }
+    function ganharExperiencia($pontos)
+    {
+        $this->xp += $pontos;
+        echo " {$this->nome} recebeu {$pontos} de experiência.\n";
+        if ($this->xp >= 100) {
+            $this->subirNivel();
+        }
+    }
+
+    function subirNivel()
+    {
+        $this->nivel++;
+        $this->xp = 0;
+        $this->hpMax += 15;
+        $this->hpAtual = $this->hpMax;
+        $this->ataque += 10;
+        echo " LEVEL UP! {$this->nome} agora está no nível {$this->nivel}!\n";
+    }
+}
+
+$charizard = new Pokemon("Charizard", "Fogo/Voador", 78, 84, 78, 100);
+
+$mewtwo = new Pokemon("Mewtwo", "Psíquico", 106, 110, 90, 130);
+
+
+$charizard->exibirDados();
+$charizard->batalhar();
+$charizard->ganharExperiencia(120);
+$charizard->exibirDados();
+
+echo "\n";
+
+$mewtwo->exibirDados();
+$mewtwo->batalhar();
+$mewtwo->ganharExperiencia(120);
+$mewtwo->exibirDados();
+
+echo "\n";
+
+$charizard->exibirDados();
+$charizard->batalhar();
+$charizard->ganharExperiencia(70);
+$charizard->exibirDados();
+
+echo "\n";
+
+$mewtwo->exibirDados();
+$mewtwo->batalhar();
+$mewtwo->ganharExperiencia(70);
+$mewtwo->exibirDados();
